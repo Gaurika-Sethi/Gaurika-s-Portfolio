@@ -1,0 +1,86 @@
+export default function Projects() {
+    const projects = [
+      {
+        title: "Code Reviewer Bot (VS Code Extension)",
+        description:
+          "Built an AI-powered code review extension for Visual Studio Code using Ollama and the DeepSeek Coder model. Enables offline, private, and fast code reviews without API keys or cloud dependency.",
+        features:
+          "Developed features for structured review output including Summary, Improvements, and Possible Bugs, making results beginner-friendly.",
+        tags: ["VS Code API", "Ollama", "JavaScript", "Node.js", "DeepSeek Coder"],
+        image: "/images/vscode.png",
+      },
+      {
+        title: "PageSnap (Web Application)",
+        description:
+          "Built a web application for book lovers to store, organize, and personalize their favorite quotes. Enables users to sort quotes book-wise, access an integrated dictionary for difficult words, and create text-based or image-based stickers.",
+        features:
+          "Added an AI-powered chatbot to provide personalized book recommendations based on stored quotes and user preferences.",
+        tags: [
+          "React",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "OpenAI API",
+        ],
+        image: "/images/pagesnap.png",
+      },
+      {
+        title: "TrackShell (CLI Tool)",
+        description:
+          "A lightweight terminal session tracker that logs every command with readable timestamps, categories, and summaries.",
+        features:
+          "Developed features for searchable history, failure detection, session statistics, and exportable logs — making debugging and retrospectives effortless.",
+        tags: ["Powershell", "SQLite", "Node.js", "CLI Tooling"],
+        image: "/images/cli.png",
+      },
+      {
+        title: "More projects on the way!",
+        description:
+          "As a learning and growing developer I plan on exploring new technologies and adding more projects on my resume. Further more projects are in process and will be updated later on.",
+        tags: [],
+        image: "/images/more.png",
+      },
+    ]
+  
+    return (
+      <section className="py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-l from-[#FFFFFF] via-[#CFB1F3] to-[#9B5DE5] bg-clip-text text-transparent mb-16 text-center font-['Bai_Jamjuree']">
+            Featured Projects
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {projects.map((project, index) => (
+              <div
+                key={index}
+                className="bg-[#323951] border border-[#656C81] shadow-lg rounded-2xl p-6 hover:shadow-purple-500/20 transition duration-300"
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <h3 className="text-[25px] font-semibold text-white">
+                    {project.title}
+                  </h3>
+                </div>
+                <p className="text-[#DBDADA] text-[15px] mb-2">{project.description}</p>
+                {project.features && (
+                  <p className="text-[#BDB3B3] text-[13px] mb-4">
+                    {project.features}
+                  </p>
+                )}
+                <div className="flex flex-wrap gap-1">
+                  {project.tags.map((tag, i) => (
+                    <span
+                      key={i}
+                      className="px-3 py-1 text-sm rounded-full bg-[#444B61] border-[#2A3042] text-[#DBDADA] hover:bg-purple-600 hover:text-white transition"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  

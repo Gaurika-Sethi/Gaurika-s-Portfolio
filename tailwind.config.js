@@ -5,7 +5,12 @@ export default {
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontWeight: {
+        'gg': '50', // Custom name and corresponding CSS font-weight value
+        'semi-bold-custom': '650', // Another example
+      },
+    },
   },
   plugins: [],
 };
