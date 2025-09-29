@@ -2,7 +2,7 @@ import React from 'react';
 
 
 const StatCard = ({ value, title, description, isImage = false }) => (
-  <div className="bg-[#7D5FE1]/10 backdrop-blur-sm p-4 pb-12 pl-6 rounded-2xl text-left flex flex-col items-start justify-start h-[350px]">
+  <div className="bg-[#7D5FE1]/10 backdrop-blur-sm p-4 pb-12 pl-6 rounded-2xl text-left flex flex-col items-start justify-start h-[350px] hover:scale-105 hover:bg-[#7D5FE1]/15 transition-all duration-300">
     {isImage ? (
       <img
         src={value} 

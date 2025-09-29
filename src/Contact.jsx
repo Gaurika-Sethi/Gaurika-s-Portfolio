@@ -1,0 +1,174 @@
+import React, { useState } from 'react';
+
+// Helper component for the contact info cards on the left
+const ContactInfoCard = ({ iconUrl, title, text }) => (
+  <div className="bg-white/5 p-4 rounded-xl flex items-center gap-4 border border-transparent hover:border-purple-500 transition-colors">
+    <img src={iconUrl} alt={`${title} icon`} className="w-8 h-8" />
+    <div>
+      <h3 className="font-semibold text-white">{title}</h3>
+      <p className="text-gray-400 text-sm">{text}</p>
+    </div>
+  </div>
+);
+
+// Helper component for the social media links
+const SocialLink = ({ iconUrl, href, label }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={label}
+    className="bg-white/5 p-3 rounded-xl border border-transparent hover:border-purple-500 transition-colors"
+  >
+    <img src={iconUrl} alt={`${label} icon`} className="w-8 h-8" />
+  </a>
+);
+
+
+// Main Contact Section Component
+const Contact = () => {
+  // State to manage form inputs
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prevState => ({ ...prevState, [name]: value }));
+  };
+
+  // Handle form submission (you can connect this to an email service)
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form Submitted:", formData);
+    // Here you would typically send the data to a backend or service like EmailJS
+    alert("Message sent! (Check the console for data)");
+    setFormData({ name: '', email: '', message: '' }); // Reset form
+  };
+  
+  const contactDetails = [
+    {
+      iconUrl: "https://api.iconify.design/ph:envelope-simple-bold.svg?color=%239ca3af",
+      title: "Email",
+      text: "gaurikasehti88@gmail.com"
+    },
+    {
+      iconUrl: "https://api.iconify.design/ph:phone-bold.svg?color=%239ca3af",
+      title: "Phone",
+      text: "+91 9211559632"
+    },
+    {
+      iconUrl: "https://api.iconify.design/ph:map-pin-bold.svg?color=%239ca3af",
+      title: "Location",
+      text: "New Delhi, India"
+    }
+  ];
+
+  return (
+    <div className="text-white py-24 px-6 sm:px-8">
+      <div className="max-w-6xl mx-auto">
+        
+        {/* Main Heading */}
+        <h1 className="text-5xl font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-white via-[#CFB1F3] to-[#9B5DE5]">
+          Let's Connect
+        </h1>
+
+        {/* Main Grid Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          
+          {/* Left Column: Contact Info & Socials */}
+          <div className="flex flex-col gap-14">
+            <div>
+              <h2 className="text-[30px] font-bold mb-8">Get in Touch</h2>
+              <div className="space-y-8">
+                {contactDetails.map((detail, index) => (
+                  <ContactInfoCard key={index} {...detail} />
+                ))}
+              </div>
+            </div>
+            <div>
+              <h2 className="text-[30px] font-bold mb-6">Follow me</h2>
+              <div className="flex gap-6">
+                <a href="https://github.com" target="_blank" rel="noreferrer">
+                  <img
+                    src="github.png"
+                    alt="GitHub"
+                    className="w-[60px] h-[60px] p-2 rounded-[15px] bg-white/10 border-[#AEACAC] border-[1px] hover:bg-white/20 transition"
+                  />
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+                  <img
+                    src="linkedin.png"
+                    alt="LinkedIn"
+                    className="w-[60px] h-[60px] p-2 rounded-[15px] bg-white/10 border-[#AEACAC] border-[1px] hover:bg-white/20 transition"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Contact Form */}
+          <div className="bg-white/5 p-8 rounded-2xl border border-white/10">
+            <h2 className="text-[30px] font-bold mb-8 text-center">Send a Message</h2>
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <div>
+                <label htmlFor="name" className="block text-[20px] font-medium mb-3">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Your Name"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-shadow"
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="block text-[20px] font-medium mb-3">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="your.email@example.com"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-shadow"
+                />
+              </div>
+              <div className="relative">
+                <label htmlFor="message" className="block text-[20px] font-medium mb-3">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about your project or just say hello!"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-shadow resize-none"
+                ></textarea>
+                <button 
+                  type="submit"
+                  aria-label="Send Message"
+                  className="absolute bottom-4 right-4 bg-gradient-to-r from-[#006FFF] via-[#4D85D2] to-[#865AD2] hover:scale-110 hover:shadow-lg rounded-full p-3 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0b0915] focus:ring-blue-500"
+                >
+                  <img 
+                    src="https://api.iconify.design/ph:paper-plane-tilt-bold.svg?color=white" 
+                    alt="send icon" 
+                    className="w-5 h-5" 
+                  />
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Contact;

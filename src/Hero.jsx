@@ -3,7 +3,11 @@ const Hero = () => {
     <section className="mt-14 h-screen flex items-center justify-center">
       <div
         className="w-[700px] h-[400px] p-8 rounded-[80px] 
-        bg-white/30 backdrop-blur-lg shadow-lg text-center border border-white/10"
+        bg-white/30 backdrop-blur-lg text-center border border-white/10
+        shadow-2xl"
+        style={{
+          animation: 'float 3s ease-in-out infinite'
+        }}
       >
         {/* Name */}
         <h1 className="text-[75px] font-bold bg-gradient-to-r from-[#CFC5F9] via-[#8C5EF2] to-[#CFC5F9] text-transparent bg-clip-text font-['Inter']">
@@ -59,7 +63,7 @@ const Hero = () => {
             download="Gaurika_Sethi_Resume.pdf"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-white bg-gradient-to-r from-blue-500 to-purple-500 shadow-[0_0_15px_rgba(139,92,246,0.6)] hover:shadow-[0_0_25px_rgba(139,92,246,0.9)] transition-all duration-300 hover:scale-105"
           >
-            <img src="download.png" alt="download" className="w-4 h-4" />
+            <img src="download.png" alt="download" className="w-6 h-6" />
             <span className="text-white font-semibold font-['Montserrat']">
               Download Resume
             </span>

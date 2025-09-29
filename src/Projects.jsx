@@ -37,7 +37,7 @@ export default function Projects() {
       {
         title: "More projects on the way!",
         description:
-          "As a learning and growing developer I plan on exploring new technologies and adding more projects on my resume. Further more projects are in process and will be updated later on.",
+          "In addition to the projects listed, I am continuously exploring and developing new ideas to expand my skill set and contribute to innovative solutions. Further projects are currently underway, reflecting my commitment to growth, experimentation, and delivering impactful work.",
         tags: [],
         image: "/images/more.png",
       },
@@ -53,7 +53,7 @@ export default function Projects() {
             {projects.map((project, index) => (
               <div
                 key={index}
-                className="bg-[#323951] border border-[#656C81] shadow-lg rounded-2xl p-6 hover:shadow-purple-500/20 transition duration-300"
+                className="bg-[#323951] border border-[#656C81] shadow-lg rounded-2xl p-6 hover:scale-105 hover:bg-[#3a4259] hover:shadow-purple-500/20 transition-all duration-300"
               >
                 <div className="flex justify-between items-start mb-4">
                   <h3 className="text-[25px] font-semibold text-white">

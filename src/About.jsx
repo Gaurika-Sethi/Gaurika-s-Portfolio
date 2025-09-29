@@ -8,10 +8,7 @@ export default function About() {
 
       {/* Description */}
       <p className="text-[20px] max-w-3xl text-center text-white mb-14 font-['Bai_Jamjuree']">
-        Lorem ipsum dolor sit amet consectetur. Augue nibh a mi facilisis. 
-        Amet euismod fermentum dolor purus amet sapien. Tellus facilisis 
-        faucibus feugiat in ligula varius. Viverra massa ullamcorper nisi ut 
-        aliquam morbi venenatis.
+      I am an enthusiastic developer with a growing portfolio of projects in web development and design. In addition to the work completed so far, I am currently working on new projects that further challenge my skills and allow me to explore innovative solutions. I am committed to continuous learning, skill development, and building impactful applications.
       </p>
 
       {/* Cards Container */}
@@ -28,7 +25,7 @@ export default function About() {
           </div>
 
           {/* Education Card */}
-          <div className="bg-[#323951] border border-[#656C81] backdrop-blur-xl rounded-xl p-6 shadow-lg">
+          <div className="bg-[#323951] border border-[#656C81] backdrop-blur-xl rounded-xl p-6 shadow-lg hover:scale-105 hover:bg-[#3a4259] transition-all duration-300">
             <h4 className="text-[20px] text-white font-semibold mb-2 font-['geometric sans serif']">
               Bachelor of Technology in Automation and Robotics
             </h4>
@@ -64,7 +61,7 @@ export default function About() {
           </div>
 
           {/* Resume Card */}
-          <div className="bg-[#323951] border border-[#656C81] backdrop-blur-xl rounded-xl p-6 shadow-lg mt-1">
+          <div className="bg-[#323951] border border-[#656C81] backdrop-blur-xl rounded-xl p-6 shadow-lg mt-1 hover:scale-105 hover:bg-[#3a4259] transition-all duration-300">
             {/* File Icon and Content Side by Side */}
             <div className="flex items-start gap-4">
               {/* File Icon */}

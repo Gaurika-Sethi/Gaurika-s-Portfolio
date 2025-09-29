@@ -7,6 +7,8 @@ import Hero from './Hero.jsx'
 import About from './About.jsx'
 import Projects from './Projects.jsx'
 import Approach from './Approach.jsx'
+import Contact from './Contact.jsx'
+import Skills from './Skiils.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -14,6 +16,8 @@ createRoot(document.getElementById('root')).render(
     <About/>
     <Projects/>
     <Approach/>
+    <Skills/>
+    <Contact/>
     <App />
   </StrictMode>,
 )
