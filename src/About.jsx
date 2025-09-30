@@ -1,18 +1,56 @@
+import { useEffect, useRef, useState } from 'react';
+
 export default function About() {
+  const sectionRef = useRef(null);
+  const [showHeading, setShowHeading] = useState(false);
+  const [showDescription, setShowDescription] = useState(false);
+  const [showCards, setShowCards] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const onIntersect = (entries, obs) => {
+      const entry = entries[0];
+      if (entry.isIntersecting) {
+        if (prefersReduced) {
+          setShowHeading(true);
+          setShowDescription(true);
+          setShowCards(true);
+        } else {
+          setShowHeading(true);
+          setTimeout(() => setShowDescription(true), 280);
+          setTimeout(() => setShowCards(true), 600);
+        }
+        obs.disconnect(); // run once
+      }
+    };
+
+    const observer = new IntersectionObserver(onIntersect, {
+      root: null,
+      threshold: 0.15,
+    });
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="w-full py-24 px-6 flex flex-col items-center">
+    <section id="about" ref={sectionRef} className="w-full py-24 px-6 flex flex-col items-center">
       {/* Main Heading */}
-      <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-l from-[#FFFFFF] via-[#CFB1F3] to-[#9B5DE5] bg-clip-text text-transparent mb-6 text-center font-['Bai_Jamjuree']">
+      <h2 className={`text-5xl md:text-6xl font-bold bg-gradient-to-l from-[#FFFFFF] via-[#CFB1F3] to-[#9B5DE5] bg-clip-text text-transparent mb-6 text-center font-['Bai_Jamjuree'] transition-all duration-700 ease-out ${showHeading ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
         About Me
       </h2>
 
       {/* Description */}
-      <p className="text-[20px] max-w-3xl text-center text-white mb-14 font-['Bai_Jamjuree']">
+      <p className={`text-[20px] max-w-3xl text-center text-white mb-14 font-['Bai_Jamjuree'] transition-all duration-700 ease-out ${showDescription ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
       I am an enthusiastic developer with a growing portfolio of projects in web development and design. In addition to the work completed so far, I am currently working on new projects that further challenge my skills and allow me to explore innovative solutions. I am committed to continuous learning, skill development, and building impactful applications.
       </p>
 
       {/* Cards Container */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl w-full mx-auto">
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl w-full mx-auto transition-all duration-700 ease-out ${showCards ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
         
         {/* Education Section */}
         <div className="flex flex-col">

@@ -21,6 +21,11 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <>
       {/* Always-visible top line */}
@@ -29,24 +34,23 @@ const Navbar = () => {
       {/* Navbar */}
       <div className={`w-[350px] h-[70px] fixed top-8 left-1/2 -translate-x-1/2 
                     bg-linear-to-r from-[#a498ac] to-[#504163]  backdrop-blur-md border-white border-2 rounded-[35px] shadow-lg flex items-center justify-between gap-4 pl-4 pr-4 z-50 transition-transform duration-300 ease-out ${isVisible ? 'translate-y-0 pointer-events-auto' : '-translate-y-24 pointer-events-none'}`} style={{ willChange: 'transform' }}>
-        {/* Home */}
-          <img src="home.png" alt="home" className="w-6 h-6 animate-evolveDot" style={{ animationDelay: '0ms' }} />
-
-        {/* Profile */}
-          <img src="about.png" alt="profile" className="w-6 h-6 animate-evolveDot" style={{ animationDelay: '120ms' }} />
-
-        {/* Briefcase */}
-          <img src="approach.png" alt="briefcase" className="w-6 h-6 animate-evolveDot" style={{ animationDelay: '240ms' }} />
-
-        {/* Code */}
-          <img src="skills.png" alt="code" className="w-6 h-6 animate-evolveDot" style={{ animationDelay: '360ms' }} />
-
-
-        {/* Trophy */}
-          <img src="projects.png" alt="trophy" className="w-6 h-6 animate-evolveDot" style={{ animationDelay: '480ms' }} />
-
-        {/* Mail */}
-          <img src="connect.png" alt="mail" className="w-6 h-6 animate-evolveDot" style={{ animationDelay: '600ms' }} />
+        {[
+          { id: 'hero', src: 'home.png', alt: 'home', delay: 0 },
+          { id: 'about', src: 'about.png', alt: 'about', delay: 120 },
+          { id: 'projects', src: 'projects.png', alt: 'projects', delay: 240 },
+          { id: 'approach', src: 'approach.png', alt: 'approach', delay: 360 },
+          { id: 'skills', src: 'skills.png', alt: 'skills', delay: 480 },
+          { id: 'contact', src: 'connect.png', alt: 'contact', delay: 600 },
+        ].map((item) => (
+          <button
+            key={item.id}
+            onClick={() => scrollTo(item.id)}
+            aria-label={item.alt}
+            className={`w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200 ease-out hover:ring-2 hover:ring-white/80`}
+          >
+            <img src={item.src} alt={item.alt} className="w-6 h-6 animate-evolveDot" style={{ animationDelay: `${item.delay}ms` }} />
+          </button>
+        ))}
       </div>
     </>
   );

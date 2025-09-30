@@ -1,6 +1,6 @@
 // SkillsSection.js
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const Skills = () => {
   const firstRowBoxes = 8;
@@ -9,11 +9,37 @@ const Skills = () => {
   const firstRowBoxClass = 'bg-[#444B61]/[0.5] border border-[#2A3042] rounded-full shadow-[0_4px_8px_rgba(22,23,48,0.4)] flex items-center justify-center p-4 hover:bg-[#444B61]/[0.7] hover:border-[#3A4151] hover:shadow-[0_6px_12px_rgba(22,23,48,0.6)] transition-all duration-300 ease-in-out cursor-pointer';
   const secondRowBoxClass = 'bg-[#B4A0F6]/[0.13] border border-[#2B2251] rounded-full shadow-[0_4px_8px_rgba(23,17,49,0.4)] flex items-center justify-center p-4 hover:bg-[#B4A0F6]/[0.25] hover:border-[#3B2B61] hover:shadow-[0_6px_12px_rgba(23,17,49,0.6)] transition-all duration-300 ease-in-out cursor-pointer';
 
+  const sectionRef = useRef(null);
+  const [showHeading, setShowHeading] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const onIntersect = (entries, obs) => {
+      const entry = entries[0];
+      if (!entry.isIntersecting) return;
+      setShowHeading(true);
+      obs.disconnect();
+    };
+
+    if (prefersReduced) {
+      setShowHeading(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(onIntersect, { root: null, threshold: 0.15 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
 
-    <div className="min-h-screen py-20 px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+    <div id="skills" ref={sectionRef} className="min-h-screen py-20 px-4 sm:px-6 lg:px-8 flex flex-col items-center">
       {/* Title Section */}
-      <h1 className="sm:text-5xl mb-32 text-center">
+      <h1 className={`sm:text-5xl mb-32 text-center transition-all duration-700 ease-out ${showHeading ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
         <span className="text-5xl md:text-6xl font-bold bg-gradient-to-l from-[#FFFFFF] via-[#CFB1F3] to-[#9B5DE5] bg-clip-text text-transparent mb-6 text-center font-['Bai_Jamjuree']">Skills &</span>
         <br />
         <span className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-[#FFFFFF] via-[#CFB1F3] to-[#9B5DE5] bg-clip-text text-transparent mb-6 text-center font-['Bai_Jamjuree']">Technologies</span>

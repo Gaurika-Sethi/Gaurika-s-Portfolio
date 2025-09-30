@@ -1,4 +1,37 @@
+import { useEffect, useRef, useState } from 'react'
+
 export default function Projects() {
+  const sectionRef = useRef(null)
+  const [showHeading, setShowHeading] = useState(false)
+  const [showTopRow, setShowTopRow] = useState(false)
+  const [showBottomRow, setShowBottomRow] = useState(false)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const onIntersect = (entries, obs) => {
+      const entry = entries[0]
+      if (entry.isIntersecting) {
+        if (prefersReduced) {
+          setShowHeading(true)
+          setShowTopRow(true)
+          setShowBottomRow(true)
+        } else {
+          setShowHeading(true)
+          setTimeout(() => setShowTopRow(true), 300)
+          setTimeout(() => setShowBottomRow(true), 650)
+        }
+        obs.disconnect()
+      }
+    }
+
+    const observer = new IntersectionObserver(onIntersect, { root: null, threshold: 0.15 })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
     const projects = [
       {
         title: "Code Reviewer Bot (VS Code Extension)",
@@ -46,18 +79,21 @@ export default function Projects() {
       },
     ]
   
-    return (
-      <section className="py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-l from-[#FFFFFF] via-[#CFB1F3] to-[#9B5DE5] bg-clip-text text-transparent mb-16 text-center font-['Bai_Jamjuree']">
+  return (
+    <section id="projects" ref={sectionRef} className="py-16">
+      <div className="max-w-6xl mx-auto px-6">
+        <h2 className={`text-5xl md:text-6xl font-bold bg-gradient-to-l from-[#FFFFFF] via-[#CFB1F3] to-[#9B5DE5] bg-clip-text text-transparent mb-16 text-center font-['Bai_Jamjuree'] transition-all duration-700 ease-out ${showHeading ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
             Featured Projects
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {projects.map((project, index) => (
-              <div
-                key={index}
-                className="bg-[#323951] border border-[#656C81] shadow-lg rounded-2xl p-6 hover:scale-105 hover:bg-[#3a4259] hover:shadow-purple-500/20 transition-all duration-300"
-              >     
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          {projects.map((project, index) => {
+            const isTop = index < 2
+            const visible = isTop ? showTopRow : showBottomRow
+            return (
+            <div
+              key={index}
+              className={`bg-[#323951] border border-[#656C81] shadow-lg rounded-2xl p-6 hover:scale-105 hover:bg-[#3a4259] hover:shadow-purple-500/20 transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+            >     
 
           <div className="flex gap-91">
 
@@ -102,7 +138,7 @@ export default function Projects() {
                   ))}
                 </div>
               </div>
-            ))}
+            )})}
           </div>
         </div>
       </section>

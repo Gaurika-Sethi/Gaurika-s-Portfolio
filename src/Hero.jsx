@@ -1,6 +1,6 @@
 const Hero = () => {
   return (
-    <section className="mt-14 h-screen flex items-center justify-center">
+    <section id="hero" className="mt-14 h-screen flex items-center justify-center">
       <div
         className="w-[700px] h-[400px] p-8 rounded-[80px] 
         bg-white/30 backdrop-blur-lg text-center border border-white/10

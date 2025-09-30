@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 // Helper component for the contact info cards on the left
 const ContactInfoCard = ({ iconUrl, title, text }) => (
@@ -66,12 +66,56 @@ const Contact = () => {
     }
   ];
 
+  const sectionRef = useRef(null);
+  const [showHeading, setShowHeading] = useState(false);
+  const [showLeftCol, setShowLeftCol] = useState(false);
+  const [showRightCol, setShowRightCol] = useState(false);
+  const [showSocials, setShowSocials] = useState(false);
+  const [bounceSocials, setBounceSocials] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const onIntersect = (entries, obs) => {
+      const entry = entries[0];
+      if (!entry.isIntersecting) return;
+      setShowHeading(true);
+      // Sequence: left column, then right column, then social icons (faster)
+      setTimeout(() => setShowLeftCol(true), 150);
+      setTimeout(() => setShowRightCol(true), 260);
+      setTimeout(() => {
+        setShowSocials(true);
+        // quick bounce up then settle
+        setTimeout(() => {
+          setBounceSocials(true);
+          setTimeout(() => setBounceSocials(false), 160);
+        }, 180);
+      }, 420);
+      obs.disconnect();
+    };
+
+    if (prefersReduced) {
+      setShowHeading(true);
+      setShowLeftCol(true);
+      setShowRightCol(true);
+      setShowSocials(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(onIntersect, { root: null, threshold: 0.15 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="text-white py-24 px-6 sm:px-8">
+    <div id="contact" ref={sectionRef} className="text-white py-24 px-6 sm:px-8">
       <div className="max-w-6xl mx-auto">
         
         {/* Main Heading */}
-        <h1 className="text-5xl font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-white via-[#CFB1F3] to-[#9B5DE5]">
+        <h1 className={`text-5xl font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-white via-[#CFB1F3] to-[#9B5DE5] transition-all duration-700 ease-out ${showHeading ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           Let's Connect
         </h1>
 
@@ -80,37 +124,47 @@ const Contact = () => {
           
           {/* Left Column: Contact Info & Socials */}
           <div className="flex flex-col gap-14">
-            <div>
+            <div className={`transition-all duration-700 ease-out ${showLeftCol ? 'opacity-100 -translate-x-0' : 'opacity-0 -translate-x-8'}` }>
               <h2 className="text-[30px] font-bold mb-8">Get in Touch</h2>
               <div className="space-y-8">
                 {contactDetails.map((detail, index) => (
-                  <ContactInfoCard key={index} {...detail} />
+                  <div key={index} className={`transition-all duration-700 ease-out ${showLeftCol ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-6'}`} style={{ transitionDelay: `${150 + index * 120}ms` }}>
+                    <ContactInfoCard {...detail} />
+                  </div>
                 ))}
               </div>
             </div>
             <div>
               <h2 className="text-[30px] font-bold mb-6">Follow me</h2>
-              <div className="flex gap-6">
-                <a href="https://github.com" target="_blank" rel="noreferrer">
-                  <img
-                    src="github.png"
-                    alt="GitHub"
-                    className="w-[60px] h-[60px] p-2 rounded-[15px] bg-white/10 border-[#AEACAC] border-[1px] hover:bg-white/20 transition"
-                  />
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noreferrer">
-                  <img
-                    src="linkedin.png"
-                    alt="LinkedIn"
-                    className="w-[60px] h-[60px] p-2 rounded-[15px] bg-white/10 border-[#AEACAC] border-[1px] hover:bg-white/20 transition"
-                  />
-                </a>
+              <div className={`flex gap-6 items-center`}>
+                {/* GitHub pop from dot */}
+                <div className={`transition-all duration-500 ease-out overflow-hidden flex items-center justify-center ${showSocials ? 'w-[60px] h-[60px] rounded-[15px] bg-white/10 border border-[#AEACAC]' : 'w-2 h-2 rounded-full bg-white border border-transparent'} ${bounceSocials ? '-translate-y-1 scale-[1.06]' : 'translate-y-0 scale-100'}`}>
+                  <a href="https://github.com" target="_blank" rel="noreferrer" className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out hover:scale-110">
+                    <img
+                      src="github.png"
+                      alt="GitHub"
+                      className={`p-2 transition-all duration-300 ease-out ${showSocials ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}`}
+                      style={{ width: showSocials ? '60px' : '0px', height: showSocials ? '60px' : '0px' }}
+                    />
+                  </a>
+                </div>
+                {/* LinkedIn pop from dot */}
+                <div className={`transition-all duration-500 ease-out overflow-hidden flex items-center justify-center ${showSocials ? 'w-[60px] h-[60px] rounded-[15px] bg-white/10 border border-[#AEACAC]' : 'w-2 h-2 rounded-full bg-white border border-transparent'} ${bounceSocials ? '-translate-y-1 scale-[1.06]' : 'translate-y-0 scale-100'}`} style={{ transitionDelay: showSocials ? '70ms' : '0ms' }}>
+                  <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out hover:scale-110">
+                    <img
+                      src="linkedin.png"
+                      alt="LinkedIn"
+                      className={`p-2 transition-all duration-300 ease-out ${showSocials ? 'opacity-100 scale-100' : 'opacity-0 scale-0'}`}
+                      style={{ width: showSocials ? '60px' : '0px', height: showSocials ? '60px' : '0px' }}
+                    />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="bg-white/5 p-8 rounded-2xl border border-white/10">
+          <div className={`bg-white/5 p-8 rounded-2xl border border-white/10 transition-all duration-700 ease-out ${showRightCol ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
             <h2 className="text-[30px] font-bold mb-8 text-center">Send a Message</h2>
             <form onSubmit={handleSubmit} className="space-y-8">
               <div>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 
 const StatCard = ({ value, title, description, isImage = false }) => (
@@ -19,6 +19,40 @@ const StatCard = ({ value, title, description, isImage = false }) => (
 
 // Main Section Component
 const Approach = () => {
+  const sectionRef = useRef(null);
+  const [showHeading, setShowHeading] = useState(false);
+  const [shownCards, setShownCards] = useState(0); // 0..4 left-to-right sequence
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const onIntersect = (entries, obs) => {
+      const entry = entries[0];
+      if (!entry.isIntersecting) return;
+
+      if (prefersReduced) {
+        setShowHeading(true);
+        setShownCards(4);
+        obs.disconnect();
+        return;
+      }
+
+      setShowHeading(true);
+      // Reveal cards 0..3 with short gaps
+      const delays = [250, 500, 750, 1000];
+      delays.forEach((delay, index) => {
+        setTimeout(() => setShownCards((prev) => Math.max(prev, index + 1)), delay);
+      });
+      obs.disconnect();
+    };
+
+    const observer = new IntersectionObserver(onIntersect, { root: null, threshold: 0.15 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
   const stats = [
     {
       value: "10+",
@@ -45,16 +79,16 @@ const Approach = () => {
   ];
 
   return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-8 md:p-16">
+      <div id="approach" ref={sectionRef} className="min-h-screen flex flex-col items-center justify-center p-8 md:p-16">
         {/* Main Quote */}
-        <h1 className="text-[35px] font-bold text-center text-white max-w-4xl mb-14 leading-tight font-['Open Sans']">
+        <h1 className={`text-[35px] font-bold text-center text-white max-w-4xl mb-14 leading-tight font-['Open Sans'] transition-all duration-700 ease-out ${showHeading ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}` }>
           "It's not just about coding. It's about weaving creativity with logic and building experiences that spark curiosity and connection"
         </h1>
 
         {/* Stats Grid */}
-        <div className="relative w-full max-w-7xl mb-20 h-[400px] flex justify-center">
+        <div className="relative w-full max-w-7xl mb-20 h-[400px] flex justify-center [perspective:1000px]">
           {/* First card - normal position */}
-          <div className="absolute top-0 left-[0%] w-1/5">
+          <div className="absolute top-0 left-[0%] w-1/5 transition-transform duration-700 ease-out" style={{ transform: shownCards >= 1 ? 'rotateY(0deg) translateY(0)' : 'rotateY(90deg) translateY(12px)', transformStyle: 'preserve-3d' }}>
             <StatCard
               value={stats[0].value}
               title={stats[0].title}
@@ -64,7 +98,7 @@ const Approach = () => {
           </div>
           
           {/* Second card - 5px down from first */}
-          <div className="absolute top-[35px] left-[26.5%] w-1/5">
+          <div className="absolute top-[35px] left-[26.5%] w-1/5 transition-transform duration-700 ease-out" style={{ transform: shownCards >= 2 ? 'rotateY(0deg) translateY(0)' : 'rotateY(90deg) translateY(12px)', transformStyle: 'preserve-3d' }}>
             <StatCard
               value={stats[1].value}
               title={stats[1].title}
@@ -74,7 +108,7 @@ const Approach = () => {
           </div>
           
           {/* Third card - 5px down from second */}
-          <div className="absolute top-[70px] left-[53.5%] w-1/5">
+          <div className="absolute top-[70px] left-[53.5%] w-1/5 transition-transform duration-700 ease-out" style={{ transform: shownCards >= 3 ? 'rotateY(0deg) translateY(0)' : 'rotateY(90deg) translateY(12px)', transformStyle: 'preserve-3d' }}>
             <StatCard
               value={stats[2].value}
               title={stats[2].title}
@@ -84,7 +118,7 @@ const Approach = () => {
           </div>
           
           {/* Fourth card - same level as second */}
-          <div className="absolute top-[35px] right-[0%] w-1/5">
+          <div className="absolute top-[35px] right-[0%] w-1/5 transition-transform duration-700 ease-out" style={{ transform: shownCards >= 4 ? 'rotateY(0deg) translateY(0)' : 'rotateY(90deg) translateY(12px)', transformStyle: 'preserve-3d' }}>
             <StatCard
               value={stats[3].value}
               title={stats[3].title}
