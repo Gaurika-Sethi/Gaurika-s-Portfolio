@@ -7,7 +7,8 @@ export default function Projects() {
         features:
           "Developed features for structured review output including Summary, Improvements, and Possible Bugs, making results beginner-friendly.",
         tags: ["VS Code API", "Ollama", "JavaScript", "Node.js", "DeepSeek Coder"],
-        image: "/images/vscode.png",
+        image: "codereview.png",
+        github: "https://github.com/your-repo",
       },
       {
         title: "PageSnap (Web Application)",
@@ -23,7 +24,8 @@ export default function Projects() {
           "MongoDB",
           "OpenAI API",
         ],
-        image: "/images/pagesnap.png",
+        image: "book.png",
+        github: "https://github.com/your-repo",
       },
       {
         title: "TrackShell (CLI Tool)",
@@ -32,14 +34,15 @@ export default function Projects() {
         features:
           "Developed features for searchable history, failure detection, session statistics, and exportable logs — making debugging and retrospectives effortless.",
         tags: ["Powershell", "SQLite", "Node.js", "CLI Tooling"],
-        image: "/images/cli.png",
+        image: "clock.png",
+        github: "https://github.com/your-repo",
       },
       {
         title: "More projects on the way!",
         description:
           "In addition to the projects listed, I am continuously exploring and developing new ideas to expand my skill set and contribute to innovative solutions. Further projects are currently underway, reflecting my commitment to growth, experimentation, and delivering impactful work.",
         tags: [],
-        image: "/images/more.png",
+        image: "stopwatch.png",
       },
     ]
   
@@ -54,7 +57,29 @@ export default function Projects() {
               <div
                 key={index}
                 className="bg-[#323951] border border-[#656C81] shadow-lg rounded-2xl p-6 hover:scale-105 hover:bg-[#3a4259] hover:shadow-purple-500/20 transition-all duration-300"
-              >
+              >     
+
+          <div className="flex gap-91">
+
+          <div className="h-[60px] w-[55px] mb-6 flex justify-center items-center  rounded-lg bg-gradient-to-r from-[#573B71] to-[#2F385E] border-[#D0B2F9] border-2">
+          <img
+          src={`/${project.image}`}
+          alt="Idea"
+          className="w-10 h-10 object-contain"
+          />                      
+          </div> 
+          {project.github && (   
+            <a href={project.github} target="_blank" rel="noreferrer">
+              <img
+              src="github.png"
+              alt="GitHub"
+              className="w-[55px] h-[58px] p-1 rounded-[15px] bg-gradient-r from-[#D9D9D9] to-[#656161] border-[#AEACAC] border-2 hover:bg-white/20 transition"
+              />
+            </a>
+          )}
+
+            </div>           
+
                 <div className="flex justify-between items-start mb-4">
                   <h3 className="text-[25px] font-semibold text-white">
                     {project.title}

@@ -12,6 +12,7 @@ import Skills from './Skiils.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <Navbar/>
     <Hero/>
     <About/>
     <Projects/>
