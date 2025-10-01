@@ -41,14 +41,14 @@ const Hero = () => {
         <div className="flex justify-center items-center gap-20 mt-8">
           {/* Social Links */}
           <div className="flex gap-6">
-            <a href="https://github.com" target="_blank" rel="noreferrer">
+            <a href="https://github.com/Gaurika-Sethi" target="_blank" rel="noreferrer">
               <img
                 src="github.png"
                 alt="GitHub"
                 className="w-[55px] h-[55px] p-2 rounded-[15px] bg-white/10 border-[#AEACAC] border-[1px] hover:bg-white/20 transition"
               />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/gaurika-sethi-53043b321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noreferrer">
               <img
                 src="linkedin.png"
                 alt="LinkedIn"

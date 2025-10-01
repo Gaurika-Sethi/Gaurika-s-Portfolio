@@ -39,13 +39,29 @@ const Contact = () => {
     setFormData(prevState => ({ ...prevState, [name]: value }));
   };
 
-  // Handle form submission (you can connect this to an email service)
-  const handleSubmit = (e) => {
+  // Handle submission via fetch to avoid redirect
+  const [submitStatus, setSubmitStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form Submitted:", formData);
-    // Here you would typically send the data to a backend or service like EmailJS
-    alert("Message sent! (Check the console for data)");
-    setFormData({ name: '', email: '', message: '' }); // Reset form
+    const form = e.currentTarget;
+    const endpoint = form.getAttribute('action') || 'https://formspree.io/f/xrbyqjod';
+    const formData = new FormData(form);
+    setSubmitStatus('submitting');
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) {
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch {
+      setSubmitStatus('error');
+    }
   };
   
   const contactDetails = [
@@ -139,7 +155,7 @@ const Contact = () => {
               <div className={`flex gap-6 items-center`}>
                 {/* GitHub pop from dot */}
                 <div className={`transition-all duration-500 ease-out overflow-hidden flex items-center justify-center ${showSocials ? 'w-[60px] h-[60px] rounded-[15px] bg-white/10 border border-[#AEACAC]' : 'w-2 h-2 rounded-full bg-white border border-transparent'} ${bounceSocials ? '-translate-y-1 scale-[1.06]' : 'translate-y-0 scale-100'}`}>
-                  <a href="https://github.com" target="_blank" rel="noreferrer" className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out hover:scale-110">
+                  <a href="https://github.com/Gaurika-Sethi" target="_blank" rel="noreferrer" className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out hover:scale-110">
                     <img
                       src="github.png"
                       alt="GitHub"
@@ -150,7 +166,7 @@ const Contact = () => {
                 </div>
                 {/* LinkedIn pop from dot */}
                 <div className={`transition-all duration-500 ease-out overflow-hidden flex items-center justify-center ${showSocials ? 'w-[60px] h-[60px] rounded-[15px] bg-white/10 border border-[#AEACAC]' : 'w-2 h-2 rounded-full bg-white border border-transparent'} ${bounceSocials ? '-translate-y-1 scale-[1.06]' : 'translate-y-0 scale-100'}`} style={{ transitionDelay: showSocials ? '70ms' : '0ms' }}>
-                  <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out hover:scale-110">
+                  <a href="https://www.linkedin.com/in/gaurika-sethi-53043b321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noreferrer" className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out hover:scale-110">
                     <img
                       src="linkedin.png"
                       alt="LinkedIn"
@@ -166,7 +182,8 @@ const Contact = () => {
           {/* Right Column: Contact Form */}
           <div className={`bg-white/5 p-8 rounded-2xl border border-white/10 transition-all duration-700 ease-out ${showRightCol ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
             <h2 className="text-[30px] font-bold mb-8 text-center">Send a Message</h2>
-            <form onSubmit={handleSubmit} className="space-y-8">
+            <form action="https://formspree.io/f/xrbyqjod" method="POST" onSubmit={handleSubmit} className="space-y-8">
+              <input type="hidden" name="_subject" value="New message from portfolio contact form" />
               <div>
                 <label htmlFor="name" className="block text-[20px] font-medium mb-3">Name</label>
                 <input
@@ -208,7 +225,8 @@ const Contact = () => {
                 <button 
                   type="submit"
                   aria-label="Send Message"
-                  className="absolute bottom-4 right-4 bg-gradient-to-r from-[#006FFF] via-[#4D85D2] to-[#865AD2] hover:scale-110 hover:shadow-lg rounded-full p-3 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0b0915] focus:ring-blue-500"
+                  disabled={submitStatus === 'submitting'}
+                  className="absolute bottom-4 right-4 bg-gradient-to-r from-[#006FFF] via-[#4D85D2] to-[#865AD2] hover:scale-110 hover:shadow-lg rounded-full p-3 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0b0915] focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <img 
                     src="https://api.iconify.design/ph:paper-plane-tilt-bold.svg?color=white" 
@@ -216,6 +234,14 @@ const Contact = () => {
                     className="w-5 h-5" 
                   />
                 </button>
+              </div>
+              <div className="min-h-[24px] text-center" aria-live="polite">
+                {submitStatus === 'success' && (
+                  <span className="text-green-400 text-sm">Thanks! Your message has been sent.</span>
+                )}
+                {submitStatus === 'error' && (
+                  <span className="text-red-400 text-sm">Something went wrong. Please try again.</span>
+                )}
               </div>
             </form>
           </div>

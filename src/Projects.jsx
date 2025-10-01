@@ -41,7 +41,7 @@ export default function Projects() {
           "Developed features for structured review output including Summary, Improvements, and Possible Bugs, making results beginner-friendly.",
         tags: ["VS Code API", "Ollama", "JavaScript", "Node.js", "DeepSeek Coder"],
         image: "codereview.png",
-        github: "https://github.com/your-repo",
+        github: "https://github.com/Gaurika-Sethi/Code-Reviewer-Bot-VS-Code-Extension-",
       },
       {
         title: "PageSnap (Web Application)",
@@ -58,7 +58,7 @@ export default function Projects() {
           "OpenAI API",
         ],
         image: "book.png",
-        github: "https://github.com/your-repo",
+        github: "https://github.com/Gaurika-Sethi/PageSnap",
       },
       {
         title: "TrackShell (CLI Tool)",
@@ -68,7 +68,7 @@ export default function Projects() {
           "Developed features for searchable history, failure detection, session statistics, and exportable logs — making debugging and retrospectives effortless.",
         tags: ["Powershell", "SQLite", "Node.js", "CLI Tooling"],
         image: "clock.png",
-        github: "https://github.com/your-repo",
+        github: "https://github.com/Gaurika-Sethi/Terminal-recorder",
       },
       {
         title: "More projects on the way!",
