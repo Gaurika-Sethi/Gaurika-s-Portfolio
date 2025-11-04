@@ -59,7 +59,7 @@ const Hero = () => {
 
           {/* Resume Button */}
           <a
-            href="/resume.pdf"
+            href="/Resume.pdf"
             download="Gaurika_Sethi_Resume.pdf"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-white bg-gradient-to-r from-blue-500 to-purple-500 shadow-[0_0_15px_rgba(139,92,246,0.6)] hover:shadow-[0_0_25px_rgba(139,92,246,0.9)] transition-all duration-300 hover:scale-105"
           >

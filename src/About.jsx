@@ -120,7 +120,7 @@ export default function About() {
                 {/* Action Buttons */}
                 <div className="flex items-center gap-20 mt-7">
                   <a
-                    href="/resume.pdf"
+                    href="/Resume.pdf"
                     download="Gaurika_Sethi_Resume.pdf"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 w-80 rounded-lg font-medium text-white bg-gradient-to-r from-blue-500 to-purple-500 shadow-[0_0_15px_rgba(139,92,246,0.6)] hover:shadow-[0_0_25px_rgba(139,92,246,0.9)] transition-all duration-300 hover:scale-105"
                   >
@@ -131,7 +131,7 @@ export default function About() {
                   </a>
                   
                   <a
-                    href="/resume.pdf"
+                    href="/Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition"

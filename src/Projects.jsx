@@ -71,11 +71,23 @@ export default function Projects() {
         github: "https://github.com/Gaurika-Sethi/Terminal-recorder",
       },
       {
-        title: "More projects on the way!",
+        title: "Heart Attack Risk Predictor (Machine Learning Web App)",
         description:
-          "In addition to the projects listed, I am continuously exploring and developing new ideas to expand my skill set and contribute to innovative solutions. Further projects are currently underway, reflecting my commitment to growth, experimentation, and delivering impactful work.",
-        tags: [],
-        image: "stopwatch.png",
+          "Developed an interactive ML web app to predict heart disease risk using patient health parameters. Implemented ensemble models with Streamlit, achieving interpretable and data-driven predictions.",
+        features:
+          "Integrated SHAP-based visual insights, a dynamic risk dashboard with probability indicators, and an optional FastAPI backend for API integration. Dockerized for seamless deployment and reproducibility.",
+        tags: [
+          "Streamlit",
+          "Scikit-learn",
+          "SHAP",
+          "FastAPI",
+          "Docker",
+          "Python",
+          "Pandas",
+          "Matplotlib",
+        ],
+        image: "brain.png",
+        github: "https://github.com/Gaurika-Sethi/Heart-Attack-Risk-Prediction-ML-Web-App-",
       },
     ]
   
