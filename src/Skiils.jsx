@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const Skills = () => {
   const firstRowSkills = [
-    'Next.js',
     'React.js',
     'HTML5',
     'CSS3',
@@ -27,7 +26,6 @@ const Skills = () => {
     'Node.js',
     'Pandas',
     'Sklearn',
-    'CLI Tooling',
   ];
 
   const firstRowBoxClass = 'bg-[#444B61]/[0.5] border border-[#2A3042] rounded-full shadow-[0_4px_8px_rgba(22,23,48,0.4)] flex items-center justify-center p-4 hover:bg-[#444B61]/[0.7] hover:border-[#3A4151] hover:shadow-[0_6px_12px_rgba(22,23,48,0.6)] transition-all duration-300 ease-in-out cursor-pointer';
