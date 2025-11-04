@@ -61,7 +61,7 @@ export default function Projects() {
         github: "https://github.com/Gaurika-Sethi/PageSnap",
       },
       {
-        title: "TrackShell (CLI Tool)",
+        title: "Logify (CLI Tool)",
         description:
           "A lightweight terminal session tracker that logs every command with readable timestamps, categories, and summaries.",
         features:
