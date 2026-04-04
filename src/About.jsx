@@ -45,12 +45,25 @@ export default function About() {
       </h2>
 
       {/* Description */}
-      <p className={`text-[20px] max-w-3xl text-center text-white mb-14 font-['Bai_Jamjuree'] transition-all duration-700 ease-out ${showDescription ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-      I am a developer working at the intersection of full-stack engineering and intelligent systems.
-      I build end-to-end applications using modern frontend and backend technologies, focusing on clean UI, efficient APIs, and scalable architectures.
-      Alongside this, my core technical work lies in computer vision, state estimation, and probabilistic modeling. I have developed motion tracking pipelines, implemented Kalman filtering for trajectory prediction, and explored simulation-driven approaches for dynamic systems.
-      I am particularly interested in building systems where software, data, and real-world behavior come together from intelligent tracking to interactive applications.
-      </p>
+      <div className={`max-w-3xl text-center text-white/85 mb-14 font-['Bai_Jamjuree'] transition-all duration-700 ease-out space-y-5 ${showDescription ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+
+  <p className="text-[20px] leading-relaxed">
+    I am a developer working at the intersection of <span className="text-white font-semibold">full-stack engineering</span> and <span className="text-white font-semibold">intelligent systems</span>.
+  </p>
+
+  <p className="text-[19px] leading-relaxed">
+    I build end-to-end applications using modern frontend and backend technologies, focusing on clean UI, efficient APIs, and scalable architectures.
+  </p>
+
+  <p className="text-[19px] leading-relaxed">
+    Alongside this, my core work lies in <span className="text-white font-semibold">computer vision</span>, <span className="text-white font-semibold">state estimation</span>, and <span className="text-white font-semibold">probabilistic modeling</span> — including motion tracking pipelines, Kalman filtering, and simulation-driven system analysis.
+  </p>
+
+  <p className="text-[19px] leading-relaxed">
+    I am particularly interested in building systems where <span className="text-white font-semibold">software, data, and real-world behavior</span> come together — from intelligent tracking to interactive applications.
+  </p>
+
+</div>
 
       {/* Cards Container */}
       <div className={`grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl w-full mx-auto transition-all duration-700 ease-out ${showCards ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
