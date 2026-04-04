@@ -110,10 +110,12 @@ export default function Projects() {
 
           <div className="h-[60px] w-[55px] mb-6 flex justify-center items-center  rounded-lg bg-gradient-to-r from-[#573B71] to-[#2F385E] border-[#D0B2F9] border-2">
           <img
-          src={`/${project.image}`}
-          alt="Idea"
-          className="w-10 h-10 object-contain"
-          />                      
+              src={`/${project.image}`}
+              alt="Idea"
+              className={`object-contain ${
+                project.image === "logo.png" ? "w-14 h-14" : "w-10 h-10"
+              }`}
+              />                     
           </div> 
           {project.github && (   
             <a href={project.github} target="_blank" rel="noreferrer">
