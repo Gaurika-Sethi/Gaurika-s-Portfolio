@@ -60,7 +60,7 @@ const Approach = () => {
       description: "From interactive UIs to backend-powered apps",
     },
     {
-      value: "15+",
+      value: "20+",
       title: "Technologies Explored",
       description: "Across AI, Design and Full Stack Development",
     },
