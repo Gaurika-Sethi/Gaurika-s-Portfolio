@@ -4,29 +4,30 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const Skills = () => {
   const firstRowSkills = [
-    'React.js',
-    'HTML5',
-    'CSS3',
-    'JavaScript',
-    'TypeScript',
-    'Figma',
-    'Tailwind CSS',
-    'NumPy',
-    'Matplotlib',
-    'Docker'
-  ];
-  const secondRowSkills = [
-    'MangoDB',
-    'MySQL',
-    'Git',
-    'GitHub',
-    'Python',
-    'C++',
-    'AI Integration',
-    'Node.js',
-    'Pandas',
-    'Sklearn',
-  ];
+  'Python',
+  'Computer Vision',
+  'Kalman Filtering',
+  'State-Space Modeling',
+  'Signal Processing',
+  'Trajectory Prediction',
+  'MSC Adams',
+  'MATLAB',
+  'Simulink',
+  'NumPy'
+];
+
+const secondRowSkills = [
+  'React.js',
+  'Next.js',
+  'Node.js',
+  'FastAPI',
+  'MongoDB',
+  'MySQL',
+  'Git',
+  'Docker',
+  'Tailwind CSS',
+  'Figma'
+];
 
   const firstRowBoxClass = 'bg-[#444B61]/[0.5] border border-[#2A3042] rounded-full shadow-[0_4px_8px_rgba(22,23,48,0.4)] flex items-center justify-center p-4 hover:bg-[#444B61]/[0.7] hover:border-[#3A4151] hover:shadow-[0_6px_12px_rgba(22,23,48,0.6)] transition-all duration-300 ease-in-out cursor-pointer';
   const secondRowBoxClass = 'bg-[#B4A0F6]/[0.13] border border-[#2B2251] rounded-full shadow-[0_4px_8px_rgba(23,17,49,0.4)] flex items-center justify-center p-4 hover:bg-[#B4A0F6]/[0.25] hover:border-[#3B2B61] hover:shadow-[0_6px_12px_rgba(23,17,49,0.6)] transition-all duration-300 ease-in-out cursor-pointer';

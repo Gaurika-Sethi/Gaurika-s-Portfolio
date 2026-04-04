@@ -34,31 +34,39 @@ export default function Projects() {
   }, [])
     const projects = [
       {
-        title: "Code Reviewer Bot (VS Code Extension)",
+        title: "Skillaneous (AI Career Platform)",
         description:
-          "Built an AI-powered code review extension for Visual Studio Code using Ollama and the DeepSeek Coder model. Enables offline, private, and fast code reviews without API keys or cloud dependency.",
+          "Built a full-stack AI-powered career platform to help users generate resumes, analyze skill gaps, and follow personalized learning roadmaps. Focused on building a scalable backend architecture with clean data modeling and structured AI integration.",
         features:
-          "Developed features for structured review output including Summary, Improvements, and Possible Bugs, making results beginner-friendly.",
-        tags: ["VS Code API", "Ollama", "JavaScript", "Node.js", "DeepSeek Coder"],
-        image: "codereview.png",
-        github: "https://github.com/Gaurika-Sethi/Code-Reviewer-Bot-VS-Code-Extension-",
-      },
-      {
-        title: "PageSnap (Web Application)",
-        description:
-          "Built a web application for book lovers to store, organize, and personalize their favorite quotes. Enables users to sort quotes book-wise, access an integrated dictionary for difficult words, and create text-based or image-based stickers.",
-        features:
-          "Added an AI-powered chatbot to provide personalized book recommendations based on stored quotes and user preferences.",
+          "Designed a decoupled system where AI handles content generation while templates control layout, ensuring consistent and ATS-friendly outputs. Implemented real-time PDF generation using Puppeteer, structured normalization layers for reliable AI responses, and efficient media handling using Multer and Cloudinary.",
         tags: [
-          "React",
-          "Tailwind CSS",
           "Node.js",
           "Express",
           "MongoDB",
           "OpenAI API",
+          "Puppeteer",
+          "Cloudinary",
+          "System Design",
         ],
-        image: "book.png",
-        github: "https://github.com/Gaurika-Sethi/PageSnap",
+        image: "logo.png",
+        github: "https://github.com/Gaurika-Sethi/SKILLANEOUS.git",
+      },
+      {
+        title: "Real-Time Human Motion Tracking",
+        description:
+          "Developed a real-time monocular vision pipeline to detect, track, and predict human motion using classical computer vision and state estimation techniques. Combined background subtraction, optical flow, and Kalman filtering to model and forecast trajectory under noisy observations.",
+        features:
+          "Designed a full tracking pipeline integrating MOG2-based detection, Lucas–Kanade optical flow for feature tracking, and a 4-state constant-velocity Kalman filter for forward prediction. Evaluated system performance through trajectory comparison, error analysis, and statistical visualization of prediction accuracy.",
+        tags: [
+          "Python",
+          "OpenCV",
+          "Kalman Filter",
+          "Computer Vision",
+          "State Estimation",
+          "Signal Processing",
+        ],
+        image: "eye.png",
+        github: "https://github.com/Gaurika-Sethi/Vision-Based-Object-Tracking-Motion-Prediction-for-Autonomous-Robots.git",
       },
       {
         title: "Logify (CLI Tool)",
@@ -71,23 +79,14 @@ export default function Projects() {
         github: "https://github.com/Gaurika-Sethi/Terminal-recorder",
       },
       {
-        title: "Heart Attack Risk Predictor (Machine Learning Web App)",
+        title: "Code Reviewer Bot (VS Code Extension)",
         description:
-          "Developed an interactive ML web app to predict heart disease risk using patient health parameters. Implemented ensemble models with Streamlit, achieving interpretable and data-driven predictions.",
+          "Built an AI-powered code review extension for Visual Studio Code using Ollama and the DeepSeek Coder model. Enables offline, private, and fast code reviews without API keys or cloud dependency.",
         features:
-          "Integrated SHAP-based visual insights, a dynamic risk dashboard with probability indicators, and an optional FastAPI backend for API integration. Dockerized for seamless deployment and reproducibility.",
-        tags: [
-          "Streamlit",
-          "Scikit-learn",
-          "SHAP",
-          "FastAPI",
-          "Docker",
-          "Python",
-          "Pandas",
-          "Matplotlib",
-        ],
-        image: "brain.png",
-        github: "https://github.com/Gaurika-Sethi/Heart-Attack-Risk-Prediction-ML-Web-App-",
+          "Developed features for structured review output including Summary, Improvements, and Possible Bugs, making results beginner-friendly.",
+        tags: ["VS Code API", "Ollama", "JavaScript", "Node.js", "DeepSeek Coder"],
+        image: "codereview.png",
+        github: "https://github.com/Gaurika-Sethi/Code-Reviewer-Bot-VS-Code-Extension-",
       },
     ]
   
