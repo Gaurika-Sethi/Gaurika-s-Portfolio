@@ -7,7 +7,7 @@ const Skills = () => {
   'Python',
   'Computer Vision',
   'Kalman Filtering',
-  'State-Space Modeling',
+  'State Estimation',
   'Signal Processing',
   'Trajectory Prediction',
   'MSC Adams',
