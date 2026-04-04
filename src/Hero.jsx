@@ -15,16 +15,23 @@ const Hero = () => {
         </h1>
 
         {/* Subtitle */}
-        <p className="mt-3 text-[25px] font-['Bai_Jamjuree']">
+        <p className="mt-3 text-[22px] font-['Bai_Jamjuree'] leading-relaxed text-center">
           <span className="bg-gradient-to-r from-[#8299CA] to-[#FFFFFF] text-transparent bg-clip-text">
-            UI/UX Designer
-          </span>
-          <span className="text-[#B3B2B2]"> &amp; </span>
-          <span className="bg-gradient-to-r from-[#FFFFFF] to-[#8299CA] text-transparent bg-clip-text">
             Full Stack Developer
           </span>
+          <span className="mx-2 text-[#B3B2B2]">•</span>
+          <span className="bg-gradient-to-r from-[#FFFFFF] to-[#8299CA] text-transparent bg-clip-text">
+            AI Systems
+          </span>
+          <span className="mx-2 text-[#B3B2B2]">•</span>
+          <br />
+          <span className="bg-gradient-to-r from-[#8299CA] to-[#FFFFFF] text-transparent bg-clip-text">
+            Robotics &
+          </span>
+          <span className="ml-2 bg-gradient-to-r from-[#FFFFFF] to-[#8299CA] text-transparent bg-clip-text">
+            Computer Vision
+          </span>
         </p>
-
         {/* Location & Email */}
         <div className="mt-10 flex flex-row gap-8 text-[17px] text-gray-400 items-center justify-center font-['Inter']">
           <div className="flex items-center gap-2">
