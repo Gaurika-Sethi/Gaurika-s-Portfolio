@@ -46,7 +46,10 @@ export default function About() {
 
       {/* Description */}
       <p className={`text-[20px] max-w-3xl text-center text-white mb-14 font-['Bai_Jamjuree'] transition-all duration-700 ease-out ${showDescription ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-      I am an enthusiastic developer with a growing portfolio of projects in web development and design. In addition to the work completed so far, I am currently working on new projects that further challenge my skills and allow me to explore innovative solutions. I am committed to continuous learning, skill development, and building impactful applications.
+      I am a developer working at the intersection of full-stack engineering and intelligent systems.
+      I build end-to-end applications using modern frontend and backend technologies, focusing on clean UI, efficient APIs, and scalable architectures.
+      Alongside this, my core technical work lies in computer vision, state estimation, and probabilistic modeling. I have developed motion tracking pipelines, implemented Kalman filtering for trajectory prediction, and explored simulation-driven approaches for dynamic systems.
+      I am particularly interested in building systems where software, data, and real-world behavior come together from intelligent tracking to interactive applications.
       </p>
 
       {/* Cards Container */}
